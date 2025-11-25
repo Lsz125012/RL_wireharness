@@ -1,0 +1,36 @@
+{
+  "Angle": {
+    "m_FAngleWeight": 0.4,
+    "m_fAngleScaling": 0.05235987666666667,
+    "m_fDesiredAngle": 0.5235987666666667,
+    "m_fMaxAllowedAngle": 0.785398150,
+    "m_fWeightForHardConstraint": 1.0,
+    "m_fWeightForSoftConstraint": 0.3333333333333333
+  },
+  "Boardline": {
+    "m_FBoardlineWeight": 0.05,
+    "m_fBoardWidth": 1400.0,
+    "m_fDesiredDistance": 30.0,
+    "m_fMaxAllowedHeight": 700.0,
+    "m_fMinAllowedHeight": -700.0,
+    "m_fWeightForHardConstraint": 1.0,
+    "m_fWeightForSoftConstraint": 0.50
+  },
+  "Distance": {
+    "m_FDistanceWeight": 0.9,
+    "m_fDesiredDist": 50.0,
+    "m_fMinAllowedDist": 30.0,
+    "m_fWeightForHardConstraint": 0.60,
+    "m_fWeightForSoftConstraint": 0.10
+  },
+  "m_nIfMoveUpOrDown": 1,
+  "m_fMaxStepSize": 2.0,
+  "m_fMinStepSize": 1.8,
+  "m_nMaxIterationSGD": 100,
+  "m_nMaxBackTime": 3,
+  "m_fRectangleGap": 5.0,
+  "m_fEdgeVerticalSize": 30,
+  "m_fPointVerticalSize": 50,
+  "m_fPointParallelSize": 50,
+  "m_fRectangleMoveStep": 5
+}
