@@ -231,6 +231,17 @@ void CWireHarnessSegment::UpdataAllRectangle()
 	}
 }
 
+int CWireHarnessSegment::getSegmentId()
+{
+	return segmentId;
+}
+
+bool CWireHarnessSegment::setSegmentId(int id)
+{
+	this->segmentId = id;
+	return true;
+}
+
 int CWireHarnessSegment::GetStartNodeNum()
 {
 	return m_nStartNodeNum;

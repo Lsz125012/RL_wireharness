@@ -237,6 +237,7 @@ bool CLayoutManagement::PerformSGD()
 	}
 	MarkAccordingToBreakingConstraintNum();
 	int AllCount = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
+	double Degree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
 	cout << "初始违规量: " << AllCount << endl;
 	cout << "角度违规：" << GetAngleNum() << endl;
 	cout << "交叉违规：" << GetCrossNum() << endl;
@@ -271,10 +272,13 @@ bool CLayoutManagement::PerformSGD()
 			break;
 		}
 	}
-	MarkAccordingToBreakingConstraintNum();
+	MarkAccordingToBreakingConstraintDegree();
 	int AllCount_last = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
+	double DegreeLast = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
 	cout << "初始违规量: " << AllCount << endl;
 	cout << "优化后违规量: " << AllCount_last << endl;
+	cout << "初始违规程度：" << Degree << endl;
+	cout << "优化后违规程度: " << DegreeLast << endl;
 	cout << "角度违规：" << GetAngleNum() << endl;
 	cout << "交叉违规：" << GetCrossNum() << endl;
 	cout << "距离违规：" << GetDistanceNum() << endl;
@@ -1037,10 +1041,10 @@ bool CLayoutManagement::ShowResultAfterOneIteration(int iter)
 	{
 		return false;
 	}
-	if (!EasyXLinePaint(pRoot, m_SegmentList.size()))
+	/*if (!EasyXLinePaint(pRoot, m_SegmentList.size()))
 	{
 		return false;
-	}
+	}*/
 	return true;
 }
 
@@ -1185,7 +1189,10 @@ bool CLayoutManagement::CalculateMovementVector(int nIndex, int nJndex, Vector2D
 			MovementVector2D = MovementVector2D + (pConstraint->GetWeight()) * (pConstraint->GetMoveVector2D());
 		}
 		if (cur == 0.0)
+		{
 			return false;
+		}
+			
 	}
 	return true;
 }
@@ -1818,7 +1825,7 @@ bool CLayoutManagement::MarkAccordingToCrossDegree()
 		return false;
 	}
 	int count = 0;
-	Vector2D vec(0.0, 0.0);
+	double degree = 0.0;
 	std::unique_ptr<LayoutConstraint_Crossing> cross = std::make_unique<LayoutConstraint_Crossing>();
 	for (int i = 0; i < m_SegmentList.size(); i++)	//遍历全部线束树中结点（排除掉父子和兄弟的相交）
 	{
@@ -1843,12 +1850,13 @@ bool CLayoutManagement::MarkAccordingToCrossDegree()
 				m_SegmentList[i]->m_status_cross = false;
 				m_SegmentList[j]->m_status_cross = false;
 				count++;
+				cross->CalculateMoveVector2D(i, j, m_SegmentList);
+				degree += cross->GetMoveVector2D().length();
 			}
-			cross->CalculateMoveVector2D(i, j, m_SegmentList);
-			vec = vec + cross->GetMoveVector2D();
+			
 		}
 	}
-	SetCrossDegree(vec.length());
+	SetCrossDegree(degree);
 	SetCrossNum(count);
 	return true;
 }
@@ -1889,7 +1897,7 @@ bool CLayoutManagement::MarkAccordingToAngleDegree()
 		return false;
 	}
 	int count = 0;
-	Vector2D vec(0.0, 0.0);
+	double degree = 0.0;
 	std::unique_ptr<LayoutConstraint_Angle> angle = std::make_unique<LayoutConstraint_Angle>();
 	for (int i = 0; i < m_SegmentList.size(); i++)
 	{
@@ -1897,12 +1905,13 @@ bool CLayoutManagement::MarkAccordingToAngleDegree()
 		{
 			count++;
 			m_SegmentList[i]->m_status_angle = false;
+			angle->CalculateMoveVector2D(i, 0, m_SegmentList);
+			degree += angle->GetMoveVector2D().length();
 		}
-		angle->CalculateMoveVector2D(i, 0, m_SegmentList);
-		vec = vec + angle->GetMoveVector2D();
+		
 		// 不需要手动 delete，当 angle 离开作用域时，内存会自动释放
 	}
-	SetAngleDegree(vec.length());
+	SetAngleDegree(degree);
 	SetAngleNum(count);
 	return true;
 }
@@ -1960,7 +1969,7 @@ bool CLayoutManagement::MarkAccordingToDistanceDegree()
 		return false;
 	}
 	int count = 0;
-	Vector2D vec(0.0, 0.0);
+	double degree = 0.0;
 	std::unique_ptr<LayoutConstraint_Distance> distance = std::make_unique<LayoutConstraint_Distance>();
 	//常规线束判断逻辑
 	for (int i = 0; i < m_SegmentList.size(); i++)
@@ -1975,7 +1984,7 @@ bool CLayoutManagement::MarkAccordingToDistanceDegree()
 			if (CurDistance < min(30.0, m_SegmentList[i]->GetLength() * tan(PI / 6)))//标准修改为min{ 30.0 , Length * tanθ }
 			{
 				distance->CalculateMoveVector2D(i, j, m_SegmentList);
-				vec = vec + distance->GetMoveVector2D();
+				degree += distance->GetMoveVector2D().length();
 				count++;
 				m_SegmentList[i]->m_status_distance = false;
 			}
@@ -1989,7 +1998,7 @@ bool CLayoutManagement::MarkAccordingToDistanceDegree()
 			m_SegmentList[i]->m_status_distance = true;
 		}
 	}
-	SetDistanceDegree(vec.length());
+	SetDistanceDegree(degree);
 	SetDistanceNum(count);
 	return true;
 }
@@ -2041,12 +2050,12 @@ bool CLayoutManagement::MarkAccordingToBoardlineDegree()
 	double StartPoint[2];
 	double EndPoint[2];
 	int count = 0;
-	Vector2D vec(0.0, 0.0);
+	double degree = 0.0;
 	std::unique_ptr<LayoutConstraint_Boardline> boardline = std::make_unique<LayoutConstraint_Boardline>();
 	for (int i = 0; i < m_SegmentList.size(); i++)
 	{
 		boardline->CalculateMoveVector2D(i, 0, m_SegmentList);
-		vec = vec + boardline->GetMoveVector2D();
+		degree += boardline->GetMoveVector2D().length();
 		m_SegmentList[i]->GetStartPoint(StartPoint);
 		if (StartPoint[1] > 700 || StartPoint[1] < -700) {
 			m_SegmentList[i]->m_status_boardline = false;
@@ -2060,7 +2069,7 @@ bool CLayoutManagement::MarkAccordingToBoardlineDegree()
 			continue;
 		}
 	}
-	SetBoardlineDegree(vec.length());
+	SetBoardlineDegree(degree);
 	SetBoardlineNum(count);
 	return true;
 }
@@ -2215,6 +2224,35 @@ void CLayoutManagement::UpdateConstraintWeights(const Json::Value& weights,int n
 	seg->SetDistanceWeight(w_distance);
 }
 
+double CLayoutManagement::CalculateReward()
+{
+	int CurAllCount = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
+	double CurAllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
+
+	double reward = 0.0;
+
+	// -------------------------------
+	// ① 主奖励：违规数量（最重要）
+	// -------------------------------
+	reward += (PreAllCount - CurAllCount);
+	//// -------------------------------
+	//// ② 细微奖励：违规程度（数量不变才计算）
+	//// -------------------------------
+	//if (PreAllCount == CurAllCount)
+	//{
+	//	double eps = 1e-6;  // 避免除零
+	//	double deltaDegree = (PreAllDegree - CurAllDegree);
+	//	reward += deltaDegree /(1.0 > PreAllDegree + eps ? 1.0 : PreAllDegree + eps);
+	//	// ↑ 注意这里 denominator 用 PreAllDegree，而不是 CurAllDegree
+	//	//   这是为了防止除零，而且代表“改善比例”
+	//}
+	//double eps = 1e-6;  // 避免除零
+	//double deltaDegree = (PreAllDegree - CurAllDegree);
+	//reward += deltaDegree /(1.0 > PreAllDegree + eps ? 1.0 : PreAllDegree + eps);
+	return reward;
+}
+
+
 //===============================================================================
 // Function：创建进程通信
 // Author：刘世钊
@@ -2279,7 +2317,7 @@ bool CLayoutManagement::PerformSGD_OneIteration_RL(double fCurStepSize, double a
 		Vector2D movementVector2D;
 		//第二步：计算各个约束下的移动矢量的加权和
 		bool vec = CalculateMovementVector(nIndex, nJndex, movementVector2D);
-		if (!vec || movementVector2D.length() == 0)
+		if (!vec)
 		{
 			continue;
 		}
@@ -2299,11 +2337,6 @@ bool CLayoutManagement::PerformSGD_OneIteration_RL(double fCurStepSize, double a
 		//①修正：避免线束朝向发生改变
 		if (!TwiceCalibrateMoveVector2D(nIndex, movementVector2D))
 		{
-			MarkAccordingToBreakingConstraintDegree();
-			//第五步：统计违规总量
-			double AllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
-			//补充违规量发送函数
-			m_socketServer->SendViolation(AllDegree);
 			continue;
 		}
 		m_MoveVectorListThisIteration.push_back(movementVector2D);
@@ -2316,14 +2349,17 @@ bool CLayoutManagement::PerformSGD_OneIteration_RL(double fCurStepSize, double a
 		bool MoveResult = MoveWireHarnessSegement(nIndex, movementVector2D, 0);
 		//第四步：根据移动后的情况更新每条线束的约束情况，以便统计违规量。
 		MarkAccordingToBreakingConstraintDegree();
-		//第五步：统计违规总量
-		double AllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
-		//补充违规量发送函数
-		m_socketServer->SendViolation(AllDegree);
-		cout << "调整量：" << movementVector2D.length() << endl;
-		/*cout << "角度违规程度：" << GetAngleDegree() << endl;
-		cout << "交叉违规程度：" << GetCrossDegree() << endl;*/
-		cout << "整体违规程度：" << AllDegree << endl;
+		//第五步：补充违规量发送函数 + 计算奖励函数
+		double reward = CalculateReward();
+		//cout << "奖励：" << reward << endl;
+		m_socketServer->SendViolation(reward);
+		/*cout << "调整量：" << movementVector2D.length() << endl;
+		cout << "角度违规程度：" << GetAngleDegree() << endl;
+		cout << "交叉违规程度：" << GetCrossDegree() << endl;
+		cout << "整体违规程度：" << AllDegree << endl;*/
+		//第六步：更新前一次违规总量
+		PreAllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
+		PreAllCount = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
 
 		if (!MoveResult)
 		{
@@ -2363,9 +2399,8 @@ bool CLayoutManagement::PerformSGDRL()
 	}
 	MarkAccordingToBreakingConstraintDegree();
 	//第五步：统计违规总量
-	double AllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
-	//补充违规量发送函数
-	m_socketServer->SendViolation(AllDegree);
+	PreAllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
+	PreAllCount = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
 	ShowResultAfterOneIteration(0);
 	//m_nMaxIterationSGD = 1;
 	for (int iter = 0; iter < m_nMaxIterationSGD; iter++)
@@ -2488,12 +2523,12 @@ void CLayoutManagement::SocketTestRL(const Json::Value& layoutData) {
 	this->SetSegmentTree(pSegments[0]);  // 用 this 而不是新建对象
 
 	//=====before perform===== 
-	initgraph(4000, 1000, SHOWCONSOLE);
+	/*initgraph(4000, 1000, SHOWCONSOLE);
 	setorigin(150, 500);
-	setaspectratio(0.28, -0.28);
+	setaspectratio(0.28, -0.28);*/
 
 	cout << "After initialization, show the initial result:" << endl;
-	EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
+	//EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
 	ShowHarnessSegmentTree(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
 
 	//=====NegativePlatePerforming=====
@@ -2503,7 +2538,7 @@ void CLayoutManagement::SocketTestRL(const Json::Value& layoutData) {
 	negativeplatelayout.NegativePlateLayout(Root);//负线板布局
 
 	printf("After NegativePlatePerform, show the result.............................\n");
-	EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
+	//EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
 	ShowHarnessSegmentTree(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
 
 	//=====Performing=====
@@ -2623,8 +2658,9 @@ bool CLayoutManagement::PerformSGD_With_RL()
 	{
 		return false;
 	}
-	MarkAccordingToBreakingConstraintNum();
+	MarkAccordingToBreakingConstraintDegree();
 	int AllCount = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
+	double Degree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
 	cout << "初始违规量: " << AllCount << endl;
 	cout << "角度违规：" << GetAngleNum() << endl;
 	cout << "交叉违规：" << GetCrossNum() << endl;
@@ -2664,10 +2700,13 @@ bool CLayoutManagement::PerformSGD_With_RL()
 	//补充结束标志发送函数
 	// 布局轮数结束
 	// 发送训练结束标记
-	MarkAccordingToBreakingConstraintNum();
+	MarkAccordingToBreakingConstraintDegree();
 	int AllCount_last = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
+	double DegreeLast = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
 	cout << "初始违规量: " << AllCount << endl;
 	cout << "优化后违规量: " << AllCount_last << endl;
+	cout << "初始违规程度：" << Degree << endl;
+	cout << "优化后违规程度: " << DegreeLast << endl;
 	cout << "角度违规：" << GetAngleNum() << endl;
 	cout << "交叉违规：" << GetCrossNum() << endl;
 	cout << "距离违规：" << GetDistanceNum() << endl;
@@ -2756,7 +2795,7 @@ bool CLayoutManagement::PerformSGD_With_RL()
 //通过直接设定线束段构建布局
 void CLayoutManagement::SocketWithRL() {
 	// ===== 统一指定 JSON 文件路径 =====
-	const std::string jsonFilePath = "./data/test-6-21/layout_017.json";
+	const std::string jsonFilePath = "./data/test-6-21/layout_006.json";
 
 	// ===== 读取 JSON 文件 =====
 	Json::Value layoutData;

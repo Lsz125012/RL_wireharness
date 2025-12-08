@@ -150,6 +150,9 @@ public:
 	double GetDistanceDegree();
 	double GetBoardlineDegree();
 
+	int PreAllCount = 0;
+	double PreAllDegree = 0.0;
+
 	bool PerformSGD_OneIteration_RL(double fCurStepSize, double alpha, int iter);
 	void HandleReceivedLayoutDataWithRL(const Json::Value& layoutData);
 	bool PerformSGD_OneIteration_With_RL(double fCurStepSize, double alpha, int iter);
@@ -179,4 +182,13 @@ public:
 
 	void UpdateConstraintWeights(const Json::Value& weights, int nIndex);
 
+	double CalculateReward();
+
+private:
+	/*************************
+	* author:刘世钊
+	* 作用：记录边列表信息，用于传入GCN当拓扑
+	*/
+	//存储边列表信息
+	vector<vector<int>> edgeList;
 };

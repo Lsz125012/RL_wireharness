@@ -436,9 +436,9 @@ void jsontest()
 	//char path[] = "./data/test-6-21/D2236911_FB_A.1_2.CATDrawing.json";
 	//char path[] = "./data/test-6-21/D2236913_FB_A.1_2.CATDrawing.json";
 	//char path[] = "./data/test-6-21/D2236914_FB_A.1_2.CATDrawing.json";
-	//char path[] = "./data/test-6-21/X223684000-H000-001111_FB_A.1_1.json";
+	char path[] = "./data/test-6-21/X223684000-H000-001111_FB_A.1_1.json";
 	//char path[] = "./data/test-6-21/wire_harness_30_segments.json";
-	char path[] = "./data/test-6-21/layout_017.json"; 
+	//char path[] = "./data/test-6-21/layout_017.json"; 
 	//char path[] = "./data/test-6-21/wire_layouts_10/Layout_10.json";
 
 	//char path[] = "./data/OutputResult.json";
@@ -510,7 +510,7 @@ void jsontest()
 void layTest()
 {
 	// ===== 统一指定 JSON 文件路径 =====
-	const std::string jsonFilePath = "./data/test-6-21/layout_028.json";
+	const std::string jsonFilePath = "./data/test-6-21/layout_023.json";
 
 	// ===== 读取 JSON 文件 =====
 	Json::Value layoutData;

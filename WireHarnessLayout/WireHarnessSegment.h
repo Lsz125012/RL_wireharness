@@ -70,6 +70,13 @@ public://用于记录是否是异常线束:true代表合理，false代表破坏了约束条件
 	//刘世钊加
 	bool m_status_boardline;
 
+	//刘世钊加
+	int segmentId;
+
+public:
+	int getSegmentId();
+	bool setSegmentId(int id);
+
 public:
 	bool m_bfrozen;//用于记录当前线束是否为frozen状态
 	int m_direction;
