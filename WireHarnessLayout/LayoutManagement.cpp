@@ -29,7 +29,7 @@ CLayoutManagement::CLayoutManagement()
 	m_layoutConstraintList.push_back(LayoutConstraintPointer(new LayoutConstraint_Distance));
 	m_layoutConstraintList.push_back(LayoutConstraintPointer(new LayoutConstraint_Angle));
 	m_layoutConstraintList.push_back(LayoutConstraintPointer(new LayoutConstraint_Crossing));
-    m_layoutConstraintList.push_back(LayoutConstraintPointer(new LayoutConstraint_Boardline));
+	m_layoutConstraintList.push_back(LayoutConstraintPointer(new LayoutConstraint_Boardline));
 	InitConstraintListParameter();
 }
 
@@ -63,7 +63,7 @@ bool CLayoutManagement::InitConstraintListParameter()
 		m_nMaxBackTime = root["m_nMaxBackTime"].asInt();
 		m_nIfMoveUpOrDown = root["m_nIfMoveUpOrDown"].asInt();
 		//标注框处理的相关参数
-		m_fEdgeVerticalSize  =  root["m_fEdgeVerticalSize"].asDouble();
+		m_fEdgeVerticalSize = root["m_fEdgeVerticalSize"].asDouble();
 		m_fPointVerticalSize = root["m_fPointVerticalSize"].asDouble();
 		m_fPointParallelSize = root["m_fPointParallelSize"].asDouble();
 		m_fRectangleMoveStep = root["m_fRectangleMoveStep"].asDouble();
@@ -208,7 +208,7 @@ int CLayoutManagement::GetSegmentCount()
 // 《Graph Drawing by Stochastic Gradient Decent》, P3, Eq. 12
 //===================================================================================================
 bool CLayoutManagement::PerformSGD()
-{	
+{
 	if (!InitSegmentListConstrainParameter())
 	{
 		return false;
@@ -248,7 +248,7 @@ bool CLayoutManagement::PerformSGD()
 	{
 		fStepSize = CalculateStepSize(iter);
 		fAlpha = CalculateAlpha(iter);
-        const clock_t begin_time = clock();
+		const clock_t begin_time = clock();
 		if (!PerformSGD_OneIteration(fStepSize, fAlpha, iter))
 		{
 			return false;
@@ -327,7 +327,7 @@ bool CLayoutManagement::InsertRectangleBoxAll()
 		}
 		for (int j = 0; j < m_SegmentList[i]->GetRectangleNum(); j++)
 		{
-			RectangleBox *CurRectangle = m_SegmentList[i]->GetRectangleBox(j);
+			RectangleBox* CurRectangle = m_SegmentList[i]->GetRectangleBox(j);
 			bool flag = RectangleConstraint->JudgeRectangleAllCross(m_SegmentList, m_SegmentList[i], CurRectangle);
 			if (!flag)
 			{
@@ -346,10 +346,10 @@ bool CLayoutManagement::InsertRectangleBoxAll()
 // Author：陈绩
 // Create Date: 2023-06-27
 //=====================================================================================
-bool CLayoutManagement::InsertOneRectangleBox(WireHarnessSegmentPointer &I_Segment, RectangleBox *CurRectangle)
+bool CLayoutManagement::InsertOneRectangleBox(WireHarnessSegmentPointer& I_Segment, RectangleBox* CurRectangle)
 {
 	bool insertRes = false;
-	if (CurRectangle->m_Attribute==true)
+	if (CurRectangle->m_Attribute == true)
 	{
 		insertRes = InsertOneEdgeRectangleBox(I_Segment, CurRectangle);
 	}
@@ -365,7 +365,7 @@ bool CLayoutManagement::InsertOneRectangleBox(WireHarnessSegmentPointer &I_Segme
 // Author：陈绩
 // Create Date: 2023-06-27
 //=====================================================================================
-bool CLayoutManagement::InsertOneEdgeRectangleBox(WireHarnessSegmentPointer &I_Segment, RectangleBox *CurRectangle)
+bool CLayoutManagement::InsertOneEdgeRectangleBox(WireHarnessSegmentPointer& I_Segment, RectangleBox* CurRectangle)
 {
 	LayoutConstraint_Rectangle* RectangleConstraint = new LayoutConstraint_Rectangle();
 	if (CurRectangle->m_nAdjustType == 0)
@@ -376,7 +376,7 @@ bool CLayoutManagement::InsertOneEdgeRectangleBox(WireHarnessSegmentPointer &I_S
 	{
 		double point[2];
 		I_Segment->GetStartPoint(point);
-		Point2D startP,endP;
+		Point2D startP, endP;
 		startP.m_x = point[0];
 		startP.m_y = point[1];
 		I_Segment->GetEndPoint(point);
@@ -533,7 +533,7 @@ bool CLayoutManagement::InsertOneEdgeRectangleBox(WireHarnessSegmentPointer &I_S
 // Author：陈绩
 // Create Date: 2023-06-27
 //=====================================================================================
-bool CLayoutManagement::InsertOnePointRectangleBox(WireHarnessSegmentPointer &I_Segment, RectangleBox *CurRectangle)
+bool CLayoutManagement::InsertOnePointRectangleBox(WireHarnessSegmentPointer& I_Segment, RectangleBox* CurRectangle)
 {
 	LayoutConstraint_Rectangle* RectangleConstraint = new LayoutConstraint_Rectangle();
 	if (CurRectangle->m_nAdjustType == 0)
@@ -551,7 +551,7 @@ bool CLayoutManagement::InsertOnePointRectangleBox(WireHarnessSegmentPointer &I_
 		endP.m_x = point[0];
 		endP.m_y = point[1];
 		double MoveStep;
-		if ((startP.m_x - endP.m_x )>= 0)
+		if ((startP.m_x - endP.m_x) >= 0)
 		{
 			MoveStep = m_fRectangleMoveStep;
 		}
@@ -614,7 +614,7 @@ bool CLayoutManagement::InsertOnePointRectangleBox(WireHarnessSegmentPointer &I_
 		int stepX = m_fPointParallelSize / m_fRectangleMoveStep;
 		for (int i = 0; i < stepY; i++)
 		{
-			newpoint.m_x = oldpoint.m_x ;
+			newpoint.m_x = oldpoint.m_x;
 			if (i == 0)
 			{
 				newpoint.m_y = oldpoint.m_y;
@@ -749,7 +749,7 @@ bool CLayoutManagement::AdjustConstraintListParameter()
 // Author：陈绩
 // Create Date: 2023-06-27
 //=====================================================================================
-bool CLayoutManagement::SpecialAdjustConstraintForTwoSegment(WireHarnessSegmentPointer &I_Segment, WireHarnessSegmentPointer &J_Segment)
+bool CLayoutManagement::SpecialAdjustConstraintForTwoSegment(WireHarnessSegmentPointer& I_Segment, WireHarnessSegmentPointer& J_Segment)
 {
 	SpecialListConfiguration* specialConfig = new SpecialListConfiguration();
 	specialConfig->m_fMinAllowedDist = 40;
@@ -891,6 +891,7 @@ bool CLayoutManagement::SGDBreak(int iter)
 	}
 	if (num == m_SegmentList.size())
 	{
+		cout << "完全满足" << endl;
 		return false;
 	}
 
@@ -905,6 +906,7 @@ bool CLayoutManagement::SGDBreak(int iter)
 			//（2）最大调整量小于某个值
 			if (m_MaxAdjustListEveryIteration[iter] < max_move)
 			{
+				cout << "调整量太小" << endl;
 				return false;
 			}
 		}
@@ -915,6 +917,7 @@ bool CLayoutManagement::SGDBreak(int iter)
 	double y = double(iter) / double(m_nMaxIterationSGD) / 5.0;
 	if (x + y >= 1.0 && iter > m_nMaxIterationSGD / 2)
 	{
+		cout << "满足比：" << x << " 轮次比：" << y << endl;
 		return false;
 	}
 	return true;
@@ -992,16 +995,16 @@ bool CLayoutManagement::InitSegmentListConstrainParameter()
 		GenerateParameter();
 	}
 	if (reader.parse(is, root))
-	{	
-		double MaxAllowedAngle = root["Angle"]["m_fMaxAllowedAngle"].asDouble();        
-		double DesiredAngle = root["Angle"]["m_fDesiredAngle"].asDouble();             
+	{
+		double MaxAllowedAngle = root["Angle"]["m_fMaxAllowedAngle"].asDouble();
+		double DesiredAngle = root["Angle"]["m_fDesiredAngle"].asDouble();
 		double MinAllowedDist = root["Distance"]["m_fMinAllowedDist"].asDouble();
 		double DesiredDist = root["Distance"]["m_fDesiredDist"].asDouble();;
-		double AngleWeight = root["Angle"]["m_FAngleWeight"].asDouble();             
-		double DistanceWeight = root["Distance"]["m_FDistanceWeight"].asDouble();          
+		double AngleWeight = root["Angle"]["m_FAngleWeight"].asDouble();
+		double DistanceWeight = root["Distance"]["m_FDistanceWeight"].asDouble();
 		double BoardlineWeight = root["Boardline"]["m_FBoardlineWeight"].asDouble();
 		double CrossWeight = 1.1;
-		for (int i = 0; i <m_SegmentList.size(); i++)
+		for (int i = 0; i < m_SegmentList.size(); i++)
 		{
 			m_SegmentList[i]->SetMaxAllowedAngle(MaxAllowedAngle);
 			m_SegmentList[i]->SetDesiredAngle(DesiredAngle);
@@ -1032,15 +1035,15 @@ bool CLayoutManagement::InitSegmentListConstrainParameter()
 //==================================================
 bool CLayoutManagement::ShowResultAfterOneIteration(int iter)
 {
-	cout << "please input a random character:";
-	//char show; cin >> show;
-	cout << "The " << iter + 1 << " round result is shown below:" << endl;
+	//cout << "please input a random character:";
+	////char show; cin >> show;
+	//cout << "The " << iter + 1 << " round result is shown below:" << endl;
 
-	WireHarnessSegmentPointer* pRoot = &m_SegmentList[0];
+	/*WireHarnessSegmentPointer* pRoot = &m_SegmentList[0];
 	if (!ShowHarnessSegmentTree(pRoot, m_SegmentList.size()))
 	{
 		return false;
-	}
+	}*/
 	/*if (!EasyXLinePaint(pRoot, m_SegmentList.size()))
 	{
 		return false;
@@ -1083,7 +1086,7 @@ double CLayoutManagement::CalculateAlpha(int iter)
 //Author：高景一
 //Create Date：2023-02-17
 //===============================================================
-bool CLayoutManagement::RandomList(int nCount, std::vector<pair<int,int>> &moveLineList)
+bool CLayoutManagement::RandomList(int nCount, std::vector<pair<int, int>>& moveLineList)
 {
 	//初始化列表；
 	moveLineList.clear();
@@ -1091,7 +1094,7 @@ bool CLayoutManagement::RandomList(int nCount, std::vector<pair<int,int>> &moveL
 	{
 		for (int j = 0; j < nCount; j++)
 		{
-			pair<int,int> points = make_pair(i,j);
+			pair<int, int> points = make_pair(i, j);
 			moveLineList.push_back(points);
 		}
 	}
@@ -1107,8 +1110,8 @@ bool CLayoutManagement::RandomList(int nCount, std::vector<pair<int,int>> &moveL
 			points.second = moveLineList[x].second;
 			moveLineList[x].first = moveLineList[y].first;
 			moveLineList[x].second = moveLineList[y].second;
-			moveLineList[y].first =  points.first;
-			moveLineList[y].second = points .second;
+			moveLineList[y].first = points.first;
+			moveLineList[y].second = points.second;
 		}
 	}
 	return true;
@@ -1119,7 +1122,7 @@ bool CLayoutManagement::RandomList(int nCount, std::vector<pair<int,int>> &moveL
 // Author：罗月童
 // Create Date: 2022-12-07
 //==================================================
-bool CLayoutManagement::PerformSGD_OneIteration(double fCurStepSize, double alpha,int iter)
+bool CLayoutManagement::PerformSGD_OneIteration(double fCurStepSize, double alpha, int iter)
 {
 	SetWeight4SpacialSegment(iter);//初始化次级主干参数
 	int nCount = this->GetSegmentCount();
@@ -1192,7 +1195,7 @@ bool CLayoutManagement::CalculateMovementVector(int nIndex, int nJndex, Vector2D
 		{
 			return false;
 		}
-			
+
 	}
 	return true;
 }
@@ -1202,7 +1205,7 @@ bool CLayoutManagement::CalculateMovementVector(int nIndex, int nJndex, Vector2D
 // Author：罗睿明
 // Create Date: 2023-05-24
 //========================================================================================================
-bool CLayoutManagement::TwiceCalibrateMoveVector2D(int nIndex, Vector2D &movementVector2D)
+bool CLayoutManagement::TwiceCalibrateMoveVector2D(int nIndex, Vector2D& movementVector2D)
 {
 	WireHarnessSegmentPointer CurSegment = m_SegmentList[nIndex];
 	WireHarnessSegmentPointer ParentSegment = CurSegment->GetParent();
@@ -1220,7 +1223,7 @@ bool CLayoutManagement::TwiceCalibrateMoveVector2D(int nIndex, Vector2D &movemen
 	double MinUpAngle = PI / 4;
 	for (int n = 0; n < ParentSegment->GetChildrenCount(); n++)
 	{
-		if (ParentSegment->GetChild(n)->GetAngle() < MinUpAngle && 
+		if (ParentSegment->GetChild(n)->GetAngle() < MinUpAngle &&
 			ParentSegment->GetChild(n)->GetAngle() > CurSegment->GetAngle() + 1.0e-5)
 		{
 			UpSegment = ParentSegment->GetChild(n);
@@ -1230,7 +1233,7 @@ bool CLayoutManagement::TwiceCalibrateMoveVector2D(int nIndex, Vector2D &movemen
 
 	//第二步，找到其下最近的线束段角度值，没有默认-PI/4
 	WireHarnessSegmentPointer DownSegment = CurSegment;
-	double MinDownAngle = - PI / 4;
+	double MinDownAngle = -PI / 4;
 	for (int n = 0; n < ParentSegment->GetChildrenCount(); n++)
 	{
 		if (ParentSegment->GetChild(n)->GetAngle() > MinDownAngle &&
@@ -1317,7 +1320,7 @@ bool CLayoutManagement::BoundingBoxJudge(int nIndex, int nJndex)
 }
 
 bool CLayoutManagement::MoveWireHarnessSegement(int nIndex, Vector2D MovementVector2D, double alpha)
-{	
+{
 	WireHarnessSegmentPointer pSegment = m_SegmentList[nIndex];
 	bool bRet;
 	bRet = MoveWireHarnessSegement::Move(pSegment, m_SegmentList, MovementVector2D, alpha);
@@ -1565,7 +1568,7 @@ bool CLayoutManagement::MarkAccordingToCross()
 	{
 		return false;
 	}
-	
+
 	for (int i = 0; i < m_SegmentList.size(); i++)	//遍历全部线束树中结点（排除掉父子和兄弟的相交）
 	{
 		for (int j = i + 1; j < m_SegmentList.size(); j++)
@@ -1679,7 +1682,7 @@ bool CLayoutManagement::MarkAccordingToDistance()
 	//让主干线束单独设置为true
 	for (int i = 0; i < m_SegmentList.size(); i++)
 	{
-		if (m_SegmentList[i]->m_bfrozen == true && m_SegmentList[i]->m_nNegativePlateNum == -1) 
+		if (m_SegmentList[i]->m_bfrozen == true && m_SegmentList[i]->m_nNegativePlateNum == -1)
 		{
 			m_SegmentList[i]->m_status_distance = true;
 		}
@@ -1853,7 +1856,7 @@ bool CLayoutManagement::MarkAccordingToCrossDegree()
 				cross->CalculateMoveVector2D(i, j, m_SegmentList);
 				degree += cross->GetMoveVector2D().length();
 			}
-			
+
 		}
 	}
 	SetCrossDegree(degree);
@@ -1908,7 +1911,7 @@ bool CLayoutManagement::MarkAccordingToAngleDegree()
 			angle->CalculateMoveVector2D(i, 0, m_SegmentList);
 			degree += angle->GetMoveVector2D().length();
 		}
-		
+
 		// 不需要手动 delete，当 angle 离开作用域时，内存会自动释放
 	}
 	SetAngleDegree(degree);
@@ -2141,77 +2144,162 @@ bool CLayoutManagement::MarkAccordingToBreakingConstraintDegree()
 // Author：刘世钊
 // Create Date: 2025-11-12
 //==================================================
+//Json::Value CLayoutManagement::CollectStateInfo(int idxA, int idxB)
+//{
+//	Json::Value stateJson;
+//	Json::Value globalLayout(Json::arrayValue);
+//
+//	// ====== 1️⃣ 收集全局布局信息 ======
+//	for (int i = 0; i < m_SegmentList.size(); ++i)
+//	{
+//		std::shared_ptr<CWireHarnessSegment> seg = m_SegmentList[i];
+//		if (!seg) continue;
+//
+//		Json::Value line;
+//		// 线束长度
+//		line["length"] = seg->GetLength();
+//
+//		// 相对于父节点的角度
+//		line["angleToParent"] = seg->GetAngle() * 180 / PI;
+//
+//		// 父节点长度
+//		if (seg->GetParent())
+//			line["parentLength"] = seg->GetParent()->GetLength();
+//		else
+//			line["parentLength"] = 0.0;
+//
+//		// 父节点与祖父节点的夹角（或当前线束相对祖父角）
+//		if (seg->GetParent() && seg->GetParent()->GetParent())
+//			line["angleToparentToGrand"] = seg->GetParent()->GetAngle() * 180 / PI;
+//		else
+//			line["angleToparentToGrand"] = 0.0;
+//
+//		globalLayout.append(line);
+//	}
+//
+//	// ====== 2️⃣ 构建选中线束段对信息 ======
+//	Json::Value selectedPair;
+//	if (idxA >= 0 && idxA < m_SegmentList.size())
+//	{
+//		std::shared_ptr<CWireHarnessSegment> segA = m_SegmentList[idxA];
+//		Json::Value lineA;
+//		lineA["length"] = segA->GetLength();
+//		lineA["angleToParent"] = segA->GetAngle() * 180 / PI;
+//		lineA["parentLength"] = segA->GetParent() ? segA->GetParent()->GetLength() : 0.0;
+//		lineA["angleToparentToGrand"] =
+//			(segA->GetParent() && segA->GetParent()->GetParent())
+//			? segA->GetParent()->GetAngle() * 180 / PI
+//			: 0.0;
+//		selectedPair["lineA"] = lineA;
+//	}
+//
+//	if (idxB >= 0 && idxB < m_SegmentList.size())
+//	{
+//		std::shared_ptr<CWireHarnessSegment> segB = m_SegmentList[idxB];
+//		Json::Value lineB;
+//		lineB["length"] = segB->GetLength();
+//		lineB["angleToParent"] = segB->GetAngle() * 180 / PI;
+//		lineB["parentLength"] = segB->GetParent() ? segB->GetParent()->GetLength() : 0.0;
+//		lineB["angleToparentToGrand"] =
+//			(segB->GetParent() && segB->GetParent()->GetParent())
+//			? segB->GetParent()->GetAngle() * 180 / PI
+//			: 0.0;
+//		selectedPair["lineB"] = lineB;
+//	}
+//
+//	// ====== 3️⃣ 组装最终 JSON ======
+//	stateJson["global_layout"] = globalLayout;
+//	stateJson["selected_pair"] = selectedPair;
+//
+//	return stateJson;
+//}
+//===================================================
+// Function：新版 + 拓扑结构获取状态信息
+// Author：刘世钊
+// Create Date: 2025-12-09
+//==================================================
 Json::Value CLayoutManagement::CollectStateInfo(int idxA, int idxB)
 {
 	Json::Value stateJson;
-	Json::Value globalLayout(Json::arrayValue);
+	Json::Value nodeFeatures(Json::arrayValue);
 
-	// ====== 1️⃣ 收集全局布局信息 ======
-	for (int i = 0; i < m_SegmentList.size(); ++i)
+	for (size_t i = 0; i < m_pSegments.size(); ++i)
 	{
-		std::shared_ptr<CWireHarnessSegment> seg = m_SegmentList[i];
+		auto seg = m_pSegments[i];
 		if (!seg) continue;
 
-		Json::Value line;
-		// 线束长度
-		line["length"] = seg->GetLength();
-
-		// 相对于父节点的角度
-		line["angleToParent"] = seg->GetAngle() * 180 / PI;
-
-		// 父节点长度
-		if (seg->GetParent())
-			line["parentLength"] = seg->GetParent()->GetLength();
-		else
-			line["parentLength"] = 0.0;
-
-		// 父节点与祖父节点的夹角（或当前线束相对祖父角）
-		if (seg->GetParent() && seg->GetParent()->GetParent())
-			line["angleToparentToGrand"] = seg->GetParent()->GetAngle() * 180 / PI;
-		else
-			line["angleToparentToGrand"] = 0.0;
-
-		globalLayout.append(line);
-	}
-
-	// ====== 2️⃣ 构建选中线束段对信息 ======
-	Json::Value selectedPair;
-	if (idxA >= 0 && idxA < m_SegmentList.size())
-	{
-		std::shared_ptr<CWireHarnessSegment> segA = m_SegmentList[idxA];
-		Json::Value lineA;
-		lineA["length"] = segA->GetLength();
-		lineA["angleToParent"] = segA->GetAngle() * 180 / PI;
-		lineA["parentLength"] = segA->GetParent() ? segA->GetParent()->GetLength() : 0.0;
-		lineA["angleToparentToGrand"] =
-			(segA->GetParent() && segA->GetParent()->GetParent())
-			? segA->GetParent()->GetAngle() * 180 / PI
+		Json::Value feat;
+		feat["length"] = seg->GetLength();
+		feat["angleToParent"] = seg->GetAngle();
+		feat["parentLength"] = seg->GetParent() ? seg->GetParent()->GetLength() : 0.0;
+		feat["angleParentToGrand"] =
+			(seg->GetParent() && seg->GetParent()->GetParent())
+			? seg->GetParent()->GetAngle()
 			: 0.0;
-		selectedPair["lineA"] = lineA;
-	}
 
-	if (idxB >= 0 && idxB < m_SegmentList.size())
+		nodeFeatures.append(feat);
+	}
+	//cout << nodeFeatures << endl;
+	stateJson["node_features"] = nodeFeatures;
+
+	/*Json::Value edgesJson(Json::arrayValue);
+	for (auto& e : m_edges)
 	{
-		std::shared_ptr<CWireHarnessSegment> segB = m_SegmentList[idxB];
-		Json::Value lineB;
-		lineB["length"] = segB->GetLength();
-		lineB["angleToParent"] = segB->GetAngle() * 180 / PI;
-		lineB["parentLength"] = segB->GetParent() ? segB->GetParent()->GetLength() : 0.0;
-		lineB["angleToparentToGrand"] =
-			(segB->GetParent() && segB->GetParent()->GetParent())
-			? segB->GetParent()->GetAngle() * 180 / PI
-			: 0.0;
-		selectedPair["lineB"] = lineB;
+		Json::Value edge;
+		edge["parent"] = e.first;
+		edge["child"] = e.second;
+		edgesJson.append(edge);
 	}
+	stateJson["edges"] = edgesJson;
 
-	// ====== 3️⃣ 组装最终 JSON ======
-	stateJson["global_layout"] = globalLayout;
-	stateJson["selected_pair"] = selectedPair;
-
+	Json::Value pairJson;
+	pairJson["A"] = idxA;
+	pairJson["B"] = idxB;
+	stateJson["selected_pair"] = pairJson;*/
+	//cout << pairJson << endl;
+	/*cout << stateJson << endl;*/
 	return stateJson;
 }
 
-void CLayoutManagement::UpdateConstraintWeights(const Json::Value& weights,int nIndex)
+Json::Value CLayoutManagement::CollectStateInfo()
+{
+	Json::Value stateJson;
+	Json::Value nodeFeatures(Json::arrayValue);
+
+	for (size_t i = 0; i < m_pSegments.size(); ++i)
+	{
+		auto seg = m_pSegments[i];
+		if (!seg) continue;
+
+		Json::Value feat;
+		feat["length"] = seg->GetLength();
+		feat["angleToParent"] = seg->GetAngle();
+		feat["parentLength"] = seg->GetParent() ? seg->GetParent()->GetLength() : 0.0;
+		feat["angleParentToGrand"] =
+			(seg->GetParent() && seg->GetParent()->GetParent())
+			? seg->GetParent()->GetAngle()
+			: 0.0;
+
+		nodeFeatures.append(feat);
+	}
+	//cout << nodeFeatures << endl;
+	stateJson["node_features"] = nodeFeatures;
+
+	Json::Value edgesJson(Json::arrayValue);
+	for (auto& e : m_edges)
+	{
+		Json::Value edge;
+		edge["parent"] = e.first;
+		edge["child"] = e.second;
+		edgesJson.append(edge);
+	}
+	stateJson["edges"] = edgesJson;
+	return stateJson;
+}
+
+
+
+void CLayoutManagement::UpdateConstraintWeights(const Json::Value& weights, int nIndex)
 {
 	double w_angle = weights.get("angle", 1.0).asDouble();
 	double w_distance = weights.get("distance", 1.0).asDouble();
@@ -2235,20 +2323,15 @@ double CLayoutManagement::CalculateReward()
 	// ① 主奖励：违规数量（最重要）
 	// -------------------------------
 	reward += (PreAllCount - CurAllCount);
-	//// -------------------------------
-	//// ② 细微奖励：违规程度（数量不变才计算）
-	//// -------------------------------
-	//if (PreAllCount == CurAllCount)
-	//{
-	//	double eps = 1e-6;  // 避免除零
-	//	double deltaDegree = (PreAllDegree - CurAllDegree);
-	//	reward += deltaDegree /(1.0 > PreAllDegree + eps ? 1.0 : PreAllDegree + eps);
-	//	// ↑ 注意这里 denominator 用 PreAllDegree，而不是 CurAllDegree
-	//	//   这是为了防止除零，而且代表“改善比例”
-	//}
-	//double eps = 1e-6;  // 避免除零
-	//double deltaDegree = (PreAllDegree - CurAllDegree);
-	//reward += deltaDegree /(1.0 > PreAllDegree + eps ? 1.0 : PreAllDegree + eps);
+	// -------------------------------
+	// ② 细微奖励：违规程度（数量不变才计算）
+	// -------------------------------
+	if (PreAllCount == CurAllCount)
+	{
+		double eps = 1e-6;  // 避免除零
+		double deltaDegree = (PreAllDegree - CurAllDegree);
+		reward += deltaDegree /(1.0 > PreAllDegree + eps ? 1.0 : PreAllDegree + eps);
+	}
 	return reward;
 }
 
@@ -2298,7 +2381,7 @@ void CLayoutManagement::HandleReceivedLayoutData(const Json::Value& layoutData) 
 // Author：刘世钊
 // Create Date: 2025-11-12
 //==================================================
-bool CLayoutManagement::PerformSGD_OneIteration_RL(double fCurStepSize, double alpha, int iter)
+bool CLayoutManagement::PerformSGD_OneIteration_RL(double fCurStepSize, double alpha, int iter,Json::Value weights)
 {
 	SetWeight4SpacialSegment(iter);//初始化次级主干参数
 	int nCount = this->GetSegmentCount();
@@ -2313,26 +2396,21 @@ bool CLayoutManagement::PerformSGD_OneIteration_RL(double fCurStepSize, double a
 	{
 		int nIndex = moveLineList[i].first;
 		int nJndex = moveLineList[i].second;
-		
+
 		Vector2D movementVector2D;
 		//第二步：计算各个约束下的移动矢量的加权和
+		if (nIndex == nJndex)
+		{
+			continue;
+		}
 		bool vec = CalculateMovementVector(nIndex, nJndex, movementVector2D);
 		if (!vec)
 		{
 			continue;
 		}
-		//获取状态
-		Json::Value State = CollectStateInfo(nIndex, nJndex);
-		//补充状态发送函数
-		//std::cout << "SendState len=" << State.toStyledString().size() << std::endl;
-		m_socketServer->SendState(State);
-		//std::cout << "Waiting for weights..." << std::endl;
-		//接收RL权重输出
-		Json::Value weights = m_socketServer->ReceiveWeights();
 		//补充权重更新函数
 		UpdateConstraintWeights(weights, nIndex);
 		CalculateMovementVector(nIndex, nJndex, movementVector2D);
-
 		movementVector2D = fCurStepSize * movementVector2D;
 		//①修正：避免线束朝向发生改变
 		if (!TwiceCalibrateMoveVector2D(nIndex, movementVector2D))
@@ -2347,25 +2425,13 @@ bool CLayoutManagement::PerformSGD_OneIteration_RL(double fCurStepSize, double a
 		//}
 		//第三步：根据移动矢量大小和方向①按照最小变动思想调整单个线束及其后续相关联线束，②向上传递调整祖先结点，得到调整后的结果
 		bool MoveResult = MoveWireHarnessSegement(nIndex, movementVector2D, 0);
-		//第四步：根据移动后的情况更新每条线束的约束情况，以便统计违规量。
-		MarkAccordingToBreakingConstraintDegree();
-		//第五步：补充违规量发送函数 + 计算奖励函数
-		double reward = CalculateReward();
-		//cout << "奖励：" << reward << endl;
-		m_socketServer->SendViolation(reward);
-		/*cout << "调整量：" << movementVector2D.length() << endl;
-		cout << "角度违规程度：" << GetAngleDegree() << endl;
-		cout << "交叉违规程度：" << GetCrossDegree() << endl;
-		cout << "整体违规程度：" << AllDegree << endl;*/
-		//第六步：更新前一次违规总量
-		PreAllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
-		PreAllCount = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
 
 		if (!MoveResult)
 		{
 			return false;
 		}
 	}
+
 	return true;
 }
 
@@ -2389,6 +2455,8 @@ bool CLayoutManagement::PerformSGDRL()
 	os << "layout start time:" << dt << endl;
 	os << "线束数量:" << m_SegmentList.size() << endl;
 	os << "m_fMaxStepSize=" << m_fMaxStepSize << "," << "m_fMinStepSize=" << m_fMinStepSize << "," << "m_nMaxIterationSGD=" << m_nMaxIterationSGD << endl;
+	m_EnergyListEveryIteration.clear();
+	m_MaxAdjustListEveryIteration.clear();
 	if (!AdjustConstraintListParameter())
 	{
 		return false;
@@ -2409,10 +2477,33 @@ bool CLayoutManagement::PerformSGDRL()
 		fAlpha = CalculateAlpha(iter);
 		const clock_t begin_time = clock();
 		cout << iter;
-		if (!PerformSGD_OneIteration_RL(fStepSize, fAlpha, iter))
+
+		//发送状态
+		Json::Value State = CollectStateInfo();
+		//补充状态发送函数
+			//std::cout << "SendState len=" << State.toStyledString().size() << std::endl;
+		m_socketServer->SendState(State);
+		//std::cout << "Waiting for weights..." << std::endl;
+		//接收RL权重输出
+		Json::Value weights = m_socketServer->ReceiveWeights();
+		//cout << weights << endl;
+		if (!PerformSGD_OneIteration_RL(fStepSize, fAlpha, iter, weights))
 		{
 			return false;
 		}
+		//第四步：根据移动后的情况更新每条线束的约束情况，以便统计违规量。
+		MarkAccordingToBreakingConstraintDegree();
+		//第五步：补充违规量发送函数 + 计算奖励函数
+		double reward = CalculateReward();
+		//cout << "奖励：" << reward << endl;
+		m_socketServer->SendViolation(reward);
+		/*cout << "调整量：" << movementVector2D.length() << endl;
+		cout << "角度违规程度：" << GetAngleDegree() << endl;
+		cout << "交叉违规程度：" << GetCrossDegree() << endl;
+		cout << "整体违规程度：" << AllDegree << endl;*/
+		//第六步：更新前一次违规总量
+		PreAllDegree = GetAngleDegree() + GetCrossDegree() + GetDistanceDegree() + GetBoardlineDegree();
+		PreAllCount = GetAngleNum() + GetCrossNum() + GetDistanceNum() + GetBoardlineNum();
 		double seconds = double(clock() - begin_time) / 1000;//此处1000指的是每秒为1000个时钟周期，所以要想得到以秒为单位的时间，需要除以1000.
 		if (!MarkAccordingToBreakingConstraintNum())
 		{
@@ -2434,7 +2525,7 @@ bool CLayoutManagement::PerformSGDRL()
 	}
 	//补充结束标志发送函数
 	// 布局轮数结束
-	
+
 	ShowResultAfterOneIteration(m_nMaxIterationSGD - 1);
 	double spendTime = double(clock() - start_time) / 1000;
 	os << "布局总耗时" << spendTime << endl;
@@ -2497,59 +2588,78 @@ bool CLayoutManagement::PerformSGDRL()
 //根据线束段信息构建
 void CLayoutManagement::SocketTestRL(const Json::Value& layoutData) {
 	printf("Before performing layout.........................\n");
-	//【case1】//全局测试(密集)：不包含边界测试
-	WireHarnessSegmentPointer pSegments[30];
-	int parent;
-	for (auto& seg : layoutData["segments"]) {
-		std::shared_ptr<CWireHarnessSegment> p(new CWireHarnessSegment);
-		int id = seg["id"].asInt();
-		int parent = seg["parent"].asInt();    // 正确
 
+	// ================================
+	// Step 1: 清空边列表并动态调整节点数组
+	// ================================
+	m_edges.clear();
+	int numSegments = layoutData["segments"].size();
+	m_pSegments.clear();
+	m_pSegments.resize(numSegments); // 动态调整大小
+
+	// ================================
+	// Step 2: 创建 segment 并保存到 m_pSegments
+	// ================================
+	for (auto& seg : layoutData["segments"]) {
+		int id = seg["id"].asInt();
+		int parent = seg["parent"].asInt();
 		double angle = seg["angle"].asDouble() * PI / 180.0;
 		double length = seg["length"].asDouble();
 
-		pSegments[id] = p;
-		pSegments[id]->SetAngle(angle);
-		pSegments[id]->SetLength(length);
+		auto p = std::make_shared<CWireHarnessSegment>();
+		m_pSegments[id] = p;   // 保存到成员变量
+
+		p->SetAngle(angle);
+		p->SetLength(length);
+		p->setSegmentId(id);
 
 		if (parent == -1) {
-			pSegments[id]->SetParent(NULL);
+			p->SetParent(nullptr);
 		}
 		else {
-			pSegments[id]->SetParent(pSegments[parent]);
-			pSegments[parent]->AddChild(pSegments[id]);
+			p->SetParent(m_pSegments[parent]);
+			m_pSegments[parent]->AddChild(m_pSegments[id]);
+			m_edges.emplace_back(parent, id);
 		}
 	}
-	this->SetSegmentTree(pSegments[0]);  // 用 this 而不是新建对象
 
-	//=====before perform===== 
-	/*initgraph(4000, 1000, SHOWCONSOLE);
-	setorigin(150, 500);
-	setaspectratio(0.28, -0.28);*/
+	// ================================
+	// Step 3: 设置树根
+	// ================================
+	this->SetSegmentTree(m_pSegments[0]);
 
+	// ================================
+	// Step 4: Debug 输出边列表
+	// ================================
+	cout << "=== Edge List (parent -> child) ===" << endl;
+	for (auto& e : m_edges) {
+		cout << "edge: " << e.first << " -> " << e.second << endl;
+	}
+
+	// ================================
+	// Step 5: 可视化部分
+	// ================================
 	cout << "After initialization, show the initial result:" << endl;
-	//EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
-	ShowHarnessSegmentTree(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
+	// 修改这里，直接传 vector 和大小
+	ShowHarnessSegmentTree(m_pSegments.data(), m_pSegments.size());
 
-	//=====NegativePlatePerforming=====
+	// 负线板布局
 	printf("NegativePlatePerform layout.............................\n");
-	WireHarnessSegmentPointer Root = pSegments[0];
 	CNegativePlateLayoutManagement negativeplatelayout;
-	negativeplatelayout.NegativePlateLayout(Root);//负线板布局
+	negativeplatelayout.NegativePlateLayout(m_pSegments[0]);
 
 	printf("After NegativePlatePerform, show the result.............................\n");
-	//EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
-	ShowHarnessSegmentTree(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
+	ShowHarnessSegmentTree(m_pSegments.data(), m_pSegments.size());
 
-	//=====Performing=====
+	// RL 布局
 	printf("Perform layout.............................\n");
 	this->PerformSGDRL();
 
-	//=====after perform=====
 	printf("After performing layout.........................\n");
-
 	cout << "waiting for the graphshow........................." << endl;
 }
+
+
 
 //===========================================================================================
 //                                       使用RL
@@ -2560,7 +2670,7 @@ void PrintState(const Json::Value& state) {
 	std::cout << writer.write(state) << std::endl;
 }
 
-bool CLayoutManagement::PerformSGD_OneIteration_With_RL(double fCurStepSize, double alpha, int iter)
+bool CLayoutManagement::PerformSGD_OneIteration_With_RL(double fCurStepSize, double alpha, int iter,Json::Value weights)
 {
 	SetWeight4SpacialSegment(iter);//初始化次级主干参数
 	int nCount = this->GetSegmentCount();
@@ -2578,24 +2688,9 @@ bool CLayoutManagement::PerformSGD_OneIteration_With_RL(double fCurStepSize, dou
 		Vector2D movementVector2D;
 		//第二步：计算各个约束下的移动矢量的加权和
 		bool vec = CalculateMovementVector(nIndex, nJndex, movementVector2D);
-		if (!vec)
+		if (!vec || nIndex == nJndex)
 		{
 			continue;
-		}
-
-		//获取状态
-		Json::Value State = CollectStateInfo(nIndex, nJndex);
-		//发送状态给 RL
-		if (!rlClient->sendState(State)) {
-			std::cerr << "发送状态失败!" << std::endl;
-			return false;
-		}
-		//PrintState(State);
-		//接收 RL 权重
-		Json::Value weights = rlClient->recvAction();
-		if (weights.isNull()) {
-			std::cerr << "接收权重失败!" << std::endl;
-			return false;
 		}
 		//补充权重更新函数
 		UpdateConstraintWeights(weights, nIndex);
@@ -2650,6 +2745,8 @@ bool CLayoutManagement::PerformSGD_With_RL()
 	os << "layout start time:" << dt << endl;
 	os << "线束数量:" << m_SegmentList.size() << endl;
 	os << "m_fMaxStepSize=" << m_fMaxStepSize << "," << "m_fMinStepSize=" << m_fMinStepSize << "," << "m_nMaxIterationSGD=" << m_nMaxIterationSGD << endl;
+	m_MaxAdjustListEveryIteration.clear();
+	m_EnergyListEveryIteration.clear();
 	if (!AdjustConstraintListParameter())
 	{
 		return false;
@@ -2666,7 +2763,7 @@ bool CLayoutManagement::PerformSGD_With_RL()
 	cout << "交叉违规：" << GetCrossNum() << endl;
 	cout << "距离违规：" << GetDistanceNum() << endl;
 	cout << "边界违规：" << GetBoardlineNum() << endl;
-	ShowResultAfterOneIteration(0);	
+	ShowResultAfterOneIteration(0);
 	//m_nMaxIterationSGD = 1;
 	for (int iter = 0; iter < m_nMaxIterationSGD; iter++)
 	{
@@ -2674,7 +2771,21 @@ bool CLayoutManagement::PerformSGD_With_RL()
 		fAlpha = CalculateAlpha(iter);
 		const clock_t begin_time = clock();
 		cout << iter;
-		if (!PerformSGD_OneIteration_With_RL(fStepSize, fAlpha, iter))
+
+		Json::Value State = CollectStateInfo();
+		//发送状态给 RL
+		if (!rlClient->sendState(State)) {
+			std::cerr << "发送状态失败!" << std::endl;
+			return false;
+		}
+		//PrintState(State);
+		//接收 RL 权重
+		Json::Value weights = rlClient->recvAction();
+		if (weights.isNull()) {
+			std::cerr << "接收权重失败!" << std::endl;
+			return false;
+		}
+		if (!PerformSGD_OneIteration_With_RL(fStepSize, fAlpha, iter, weights))
 		{
 			return false;
 		}
@@ -2793,82 +2904,253 @@ bool CLayoutManagement::PerformSGD_With_RL()
 //}
 
 //通过直接设定线束段构建布局
+//void CLayoutManagement::SocketWithRL() {
+//	// ===== 统一指定 JSON 文件路径 =====
+//	const std::string jsonFilePath = "./data/test-6-21/layout_012.json";
+//
+//	// ===== 读取 JSON 文件 =====
+//	Json::Value layoutData;
+//	std::ifstream ifs(jsonFilePath);
+//	if (!ifs.is_open()) {
+//		std::cerr << "Failed to open JSON file: " << jsonFilePath << std::endl;
+//		return;
+//	}
+//
+//	Json::Reader reader;
+//	bool parsingSuccessful = reader.parse(ifs, layoutData, false); // false 不收集注释
+//	if (!parsingSuccessful) {
+//		std::cerr << "Failed to parse JSON file: " << jsonFilePath << std::endl;
+//		return;
+//	}
+//
+//	printf("Before performing layout.........................\n");
+//
+//	// ===== 重置边列表 & m_pSegments =====
+//	m_edges.clear();
+//
+//	int numSegments = layoutData["segments"].size();
+//	if (numSegments <= 0) {
+//		std::cerr << "No segments found in JSON." << std::endl;
+//		return;
+//	}
+//
+//	// 确保成员 vector 彻底清空并 resize 到正确大小
+//	m_pSegments.clear();
+//	m_pSegments.resize(numSegments);
+//
+//	// ===== Step A: 预分配所有 segment 对象（保证 parent 指向有效 shared_ptr） =====
+//	for (int i = 0; i < numSegments; ++i) {
+//		m_pSegments[i] = std::make_shared<CWireHarnessSegment>();
+//		m_pSegments[i]->setSegmentId(i); // 先设置 id（可选）
+//	}
+//
+//	// ===== Step B: 遍历 JSON，设置属性并建立 parent-child 关系 =====
+//	for (auto& seg : layoutData["segments"]) {
+//		int id = seg["id"].asInt();
+//		if (id < 0 || id >= numSegments) {
+//			std::cerr << "Segment id out of range: " << id << std::endl;
+//			continue;
+//		}
+//
+//		int parent = seg["parent"].asInt();
+//		double angle = seg["angle"].asDouble() * PI / 180.0;
+//		double length = seg["length"].asDouble();
+//
+//		auto p = m_pSegments[id];
+//		p->SetAngle(angle);
+//		p->SetLength(length);
+//		p->setSegmentId(id);
+//
+//		if (parent == -1) {
+//			p->SetParent(nullptr);
+//		}
+//		else {
+//			if (parent < 0 || parent >= numSegments) {
+//				std::cerr << "Parent id out of range for segment " << id << ": parent=" << parent << std::endl;
+//				p->SetParent(nullptr);
+//			}
+//			else {
+//				p->SetParent(m_pSegments[parent]);
+//				m_pSegments[parent]->AddChild(m_pSegments[id]);
+//				m_edges.emplace_back(parent, id); // 记录边 parent -> child，供后续使用
+//			}
+//		}
+//	}
+//
+//	// ===== 设置树根（假设根是 id==0） =====
+//	if (m_pSegments.size() > 0) {
+//		this->SetSegmentTree(m_pSegments[0]);
+//	}
+//	else {
+//		std::cerr << "m_pSegments empty, cannot set segment tree." << std::endl;
+//		return;
+//	}
+//
+//	// ===== 绘制 / 调试初始结构 =====
+//	initgraph(4000, 1000, SHOWCONSOLE);
+//	setorigin(150, 500);
+//	setaspectratio(0.28, -0.28);
+//
+//	std::cout << "After initialization, show the initial result:" << std::endl;
+//	// 假定 EasyXLinePaint 和 ShowHarnessSegmentTree 接受 (CWireHarnessSegment** ptrArray, size_t n)
+//	// m_pSegments.data() 返回 std::shared_ptr<CWireHarnessSegment>*, 需要转换为裸指针数组类型
+//	// 如果原函数签名是 (WireHarnessSegmentPointer arr[], int n) 且 WireHarnessSegmentPointer 是 std::shared_ptr<CWireHarnessSegment>
+//	// 则直接传 m_pSegments.data() 与 m_pSegments.size() 即可
+//	EasyXLinePaint(m_pSegments.data(), m_pSegments.size());
+//	ShowHarnessSegmentTree(m_pSegments.data(), m_pSegments.size());
+//
+//	// ===== NegativePlatePerforming =====
+//	printf("NegativePlatePerform layout.............................\n");
+//	WireHarnessSegmentPointer Root = m_pSegments[0];
+//	CNegativePlateLayoutManagement negativeplatelayout;
+//	negativeplatelayout.NegativePlateLayout(Root); // 负线板布局
+//
+//	printf("After NegativePlatePerform, show the result.............................\n");
+//	EasyXLinePaint(m_pSegments.data(), m_pSegments.size());
+//	ShowHarnessSegmentTree(m_pSegments.data(), m_pSegments.size());
+//
+//	char pause;
+//	std::cin >> pause;
+//
+//	// ===== Performing (SGD + RL) =====
+//	printf("Perform layout.............................\n");
+//	this->PerformSGD_With_RL();
+//
+//	// ===== after perform =====
+//	printf("After performing layout.........................\n");
+//	std::cout << "waiting for the graphshow........................." << std::endl;
+//	EasyXLinePaint(m_pSegments.data(), m_pSegments.size());
+//	std::cin >> pause;
+//}
 void CLayoutManagement::SocketWithRL() {
 	// ===== 统一指定 JSON 文件路径 =====
-	const std::string jsonFilePath = "./data/test-6-21/layout_006.json";
+	for (int i = 1; i <= 30; i++) {
+		/*if (i == 24)
+		{
+			char c;
+			cin >> c;
+		}*/
+		//const std::string jsonFilePath = "./data/test-6-21/layout_010.json";
+		cout << "当前轮次" << i << "=============" << endl;
+		std::string jsonFilePath;
+		if (i >= 10)
+			jsonFilePath = "./data/test-6-21/layout_0" + to_string(i) + ".json";
+		else
+			jsonFilePath = "./data/test-6-21/layout_00" + to_string(i) + ".json";
+		//const std::string jsonFilePath = "./data/test-6-21/layout_002.json";
 
-	// ===== 读取 JSON 文件 =====
-	Json::Value layoutData;
-	std::ifstream ifs(jsonFilePath);
-	if (!ifs.is_open()) {
-		std::cerr << "Failed to open JSON file: " << jsonFilePath << std::endl;
-		return;
-	}
+		// ===== 读取 JSON 文件 =====
+		Json::Value layoutData;
+		std::ifstream ifs(jsonFilePath);
+		if (!ifs.is_open()) {
+			std::cerr << "Failed to open JSON file: " << jsonFilePath << std::endl;
+			return;
+		}
 
-	Json::Reader reader;
-	bool parsingSuccessful = reader.parse(ifs, layoutData, false); // 第三个参数 false 表示不收集注释
-	if (!parsingSuccessful) {
-		std::cerr << "Failed to parse JSON file: " << jsonFilePath << std::endl;
-		std::cerr << "Reader returns: " << std::endl;
-		// 老版本 Json::Reader 没有 getFormattedErrorMessages，直接输出对象即可
-		return;
-	}
+		Json::Reader reader;
+		bool parsingSuccessful = reader.parse(ifs, layoutData, false); // false 不收集注释
+		if (!parsingSuccessful) {
+			std::cerr << "Failed to parse JSON file: " << jsonFilePath << std::endl;
+			return;
+		}
 
-	printf("Before performing layout.........................\n");
+		//printf("Before performing layout.........................\n");
 
-	// ===== 构建线束段对象 =====
-	WireHarnessSegmentPointer pSegments[30];
-	for (auto& seg : layoutData["segments"]) {
-		std::shared_ptr<CWireHarnessSegment> p(new CWireHarnessSegment);
+		// ===== 重置边列表 & m_pSegments =====
+		m_edges.clear();
 
-		int id = seg["id"].asInt();
-		int parent = seg["parent"].asInt();
-		double angle = seg["angle"].asDouble() * PI / 180.0;
-		double length = seg["length"].asDouble();
+		int numSegments = layoutData["segments"].size();
+		if (numSegments <= 0) {
+			std::cerr << "No segments found in JSON." << std::endl;
+			return;
+		}
 
-		pSegments[id] = p;
-		pSegments[id]->SetAngle(angle);
-		pSegments[id]->SetLength(length);
+		// 确保成员 vector 彻底清空并 resize 到正确大小
+		m_pSegments.clear();
+		m_pSegments.resize(numSegments);
 
-		if (parent == -1) {
-			pSegments[id]->SetParent(NULL);
+		// ===== Step A: 预分配所有 segment 对象（保证 parent 指向有效 shared_ptr） =====
+		for (int i = 0; i < numSegments; ++i) {
+			m_pSegments[i] = std::make_shared<CWireHarnessSegment>();
+			m_pSegments[i]->setSegmentId(i); // 先设置 id（可选）
+		}
+
+		// ===== Step B: 遍历 JSON，设置属性并建立 parent-child 关系 =====
+		for (auto& seg : layoutData["segments"]) {
+			int id = seg["id"].asInt();
+			if (id < 0 || id >= numSegments) {
+				std::cerr << "Segment id out of range: " << id << std::endl;
+				continue;
+			}
+
+			int parent = seg["parent"].asInt();
+			double angle = seg["angle"].asDouble() * PI / 180.0;
+			double length = seg["length"].asDouble();
+
+			auto p = m_pSegments[id];
+			p->SetAngle(angle);
+			p->SetLength(length);
+			p->setSegmentId(id);
+
+			if (parent == -1) {
+				p->SetParent(nullptr);
+			}
+			else {
+				if (parent < 0 || parent >= numSegments) {
+					std::cerr << "Parent id out of range for segment " << id << ": parent=" << parent << std::endl;
+					p->SetParent(nullptr);
+				}
+				else {
+					p->SetParent(m_pSegments[parent]);
+					m_pSegments[parent]->AddChild(m_pSegments[id]);
+					m_edges.emplace_back(parent, id); // 记录边 parent -> child，供后续使用
+				}
+			}
+		}
+
+		// ===== 设置树根（假设根是 id==0） =====
+		if (m_pSegments.size() > 0) {
+			this->SetSegmentTree(m_pSegments[0]);
 		}
 		else {
-			pSegments[id]->SetParent(pSegments[parent]);
-			pSegments[parent]->AddChild(pSegments[id]);
+			std::cerr << "m_pSegments empty, cannot set segment tree." << std::endl;
+			return;
 		}
+
+		// ===== 绘制 / 调试初始结构 =====
+	/*	initgraph(4000, 1000, SHOWCONSOLE);
+		setorigin(150, 500);
+		setaspectratio(0.28, -0.28);*/
+
+		//std::cout << "After initialization, show the initial result:" << std::endl;
+		// 假定 EasyXLinePaint 和 ShowHarnessSegmentTree 接受 (CWireHarnessSegment** ptrArray, size_t n)
+		 //m_pSegments.data() 返回 std::shared_ptr<CWireHarnessSegment>*, 需要转换为裸指针数组类型
+		// 如果原函数签名是 (WireHarnessSegmentPointer arr[], int n) 且 WireHarnessSegmentPointer 是 std::shared_ptr<CWireHarnessSegment>
+		// 则直接传 m_pSegments.data() 与 m_pSegments.size() 即可
+		/*EasyXLinePaint(m_pSegments.data(), m_pSegments.size());
+		ShowHarnessSegmentTree(m_pSegments.data(), m_pSegments.size());*/
+
+		// ===== NegativePlatePerforming =====
+		//printf("NegativePlatePerform layout.............................\n");
+		WireHarnessSegmentPointer Root = m_pSegments[0];
+		CNegativePlateLayoutManagement negativeplatelayout;
+		negativeplatelayout.NegativePlateLayout(Root); // 负线板布局
+
+		/*printf("After NegativePlatePerform, show the result.............................\n");
+		EasyXLinePaint(m_pSegments.data(), m_pSegments.size());
+		ShowHarnessSegmentTree(m_pSegments.data(), m_pSegments.size());*/
+
+		/*	char pause;
+			std::cin >> pause;*/
+
+			// ===== Performing (SGD + RL) =====
+			//printf("Perform layout.............................\n");
+		this->PerformSGD_With_RL();
+
+		// ===== after perform =====
+		/*printf("After performing layout.........................\n");
+		std::cout << "waiting for the graphshow........................." << std::endl;
+		EasyXLinePaint(m_pSegments.data(), m_pSegments.size());*/
+		//std::cin >> pause;
 	}
-
-	this->SetSegmentTree(pSegments[0]);
-
-	// ===== 绘制初始结构 =====
-	initgraph(4000, 1000, SHOWCONSOLE);
-	setorigin(150, 500);
-	setaspectratio(0.28, -0.28);
-
-	std::cout << "After initialization, show the initial result:" << std::endl;
-	EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
-	ShowHarnessSegmentTree(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
-
-	// ===== NegativePlatePerforming =====
-	printf("NegativePlatePerform layout.............................\n");
-	WireHarnessSegmentPointer Root = pSegments[0];
-	CNegativePlateLayoutManagement negativeplatelayout;
-	negativeplatelayout.NegativePlateLayout(Root); // 负线板布局
-
-	printf("After NegativePlatePerform, show the result.............................\n");
-	EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
-	ShowHarnessSegmentTree(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
-	char pause; cin >> pause;
-	// ===== Performing (SGD + RL) =====
-	printf("Perform layout.............................\n");
-	this->PerformSGD_With_RL();
-
-	// ===== after perform =====
-	printf("After performing layout.........................\n");
-	std::cout << "waiting for the graphshow........................." << std::endl;
-	EasyXLinePaint(pSegments, sizeof(pSegments) / sizeof(pSegments[0]));
-	cin >> pause;
 }
-
-

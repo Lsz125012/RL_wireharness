@@ -119,6 +119,8 @@ public:
 	void StopSocketServer();
 	void HandleReceivedLayoutData(const Json::Value& layoutData);
 
+	bool RandomSegment(int nCount, std::vector<int>& segmentList);
+
 private:
 	int CrossNum = 0;
 	int AngleNum = 0;
@@ -153,9 +155,9 @@ public:
 	int PreAllCount = 0;
 	double PreAllDegree = 0.0;
 
-	bool PerformSGD_OneIteration_RL(double fCurStepSize, double alpha, int iter);
+	bool PerformSGD_OneIteration_RL(double fCurStepSize, double alpha, int iter, Json::Value weights);
 	void HandleReceivedLayoutDataWithRL(const Json::Value& layoutData);
-	bool PerformSGD_OneIteration_With_RL(double fCurStepSize, double alpha, int iter);
+	bool PerformSGD_OneIteration_With_RL(double fCurStepSize, double alpha, int iter, Json::Value weights);
 	bool PerformSGDRL();
 	bool PerformSGD_With_RL();
 	void SocketTestRL(const Json::Value& layoutData);
@@ -180,6 +182,10 @@ public:
 	//获取状态
 	Json::Value CollectStateInfo(int idxA, int idxB);
 
+	Json::Value CollectStateInfo();
+
+	Json::Value CollectStateInfo(int idxA);
+
 	void UpdateConstraintWeights(const Json::Value& weights, int nIndex);
 
 	double CalculateReward();
@@ -190,5 +196,6 @@ private:
 	* 作用：记录边列表信息，用于传入GCN当拓扑
 	*/
 	//存储边列表信息
-	vector<vector<int>> edgeList;
+	std::vector<std::pair<int, int>> m_edges;   // 全局边列表
+	std::vector<std::shared_ptr<CWireHarnessSegment>> m_pSegments;
 };

@@ -13,7 +13,7 @@ int main(int argc, char* argv[])
 	//test005();
 	//jsontest();
 	//在main函数中启动服务器
-	int flag = 1;
+	int flag = 2;
 	CLayoutManagement layoutManager;
 	//========================训练RL模型========================
 	if (flag == 1)
