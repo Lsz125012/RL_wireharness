@@ -1,0 +1,185 @@
+{
+  "root": 0,
+  "segments": [
+    {
+      "id": 0,
+      "parent": -1,
+      "angle": 0.34,
+      "length": 488
+    },
+    {
+      "id": 1,
+      "parent": 0,
+      "angle": 0.68,
+      "length": 450
+    },
+    {
+      "id": 2,
+      "parent": 1,
+      "angle": 1.36,
+      "length": 479
+    },
+    {
+      "id": 3,
+      "parent": 2,
+      "angle": 4.39,
+      "length": 416
+    },
+    {
+      "id": 4,
+      "parent": 3,
+      "angle": -0.27,
+      "length": 409
+    },
+    {
+      "id": 5,
+      "parent": 4,
+      "angle": 4.33,
+      "length": 463
+    },
+    {
+      "id": 6,
+      "parent": 4,
+      "angle": -6.12,
+      "length": 388
+    },
+    {
+      "id": 7,
+      "parent": 6,
+      "angle": -53.57,
+      "length": 349
+    },
+    {
+      "id": 8,
+      "parent": 7,
+      "angle": 59.51,
+      "length": 351
+    },
+    {
+      "id": 9,
+      "parent": 0,
+      "angle": 35.71,
+      "length": 290
+    },
+    {
+      "id": 10,
+      "parent": 9,
+      "angle": 18.83,
+      "length": 277
+    },
+    {
+      "id": 11,
+      "parent": 10,
+      "angle": -48.48,
+      "length": 250
+    },
+    {
+      "id": 12,
+      "parent": 9,
+      "angle": -21.72,
+      "length": 269
+    },
+    {
+      "id": 13,
+      "parent": 12,
+      "angle": -16.12,
+      "length": 289
+    },
+    {
+      "id": 14,
+      "parent": 4,
+      "angle": -5.89,
+      "length": 400
+    },
+    {
+      "id": 15,
+      "parent": 13,
+      "angle": 21.39,
+      "length": 281
+    },
+    {
+      "id": 16,
+      "parent": 15,
+      "angle": 58.56,
+      "length": 280
+    },
+    {
+      "id": 17,
+      "parent": 16,
+      "angle": 42.97,
+      "length": 208
+    },
+    {
+      "id": 18,
+      "parent": 4,
+      "angle": -7.99,
+      "length": 266
+    },
+    {
+      "id": 19,
+      "parent": 18,
+      "angle": -19.17,
+      "length": 282
+    },
+    {
+      "id": 20,
+      "parent": 17,
+      "angle": -52.38,
+      "length": 298
+    },
+    {
+      "id": 21,
+      "parent": 20,
+      "angle": -26.55,
+      "length": 229
+    },
+    {
+      "id": 22,
+      "parent": 21,
+      "angle": 3.97,
+      "length": 323
+    },
+    {
+      "id": 23,
+      "parent": 11,
+      "angle": 16.23,
+      "length": 216
+    },
+    {
+      "id": 24,
+      "parent": 23,
+      "angle": 7.55,
+      "length": 350
+    },
+    {
+      "id": 25,
+      "parent": 24,
+      "angle": 23.41,
+      "length": 227
+    },
+    {
+      "id": 26,
+      "parent": 15,
+      "angle": 6.54,
+      "length": 304
+    },
+    {
+      "id": 27,
+      "parent": 26,
+      "angle": -2.91,
+      "length": 355
+    },
+    {
+      "id": 28,
+      "parent": 6,
+      "angle": -17.21,
+      "length": 332
+    },
+    {
+      "id": 29,
+      "parent": 7,
+      "angle": -40.01,
+      "length": 394
+    }
+  ]
+}
